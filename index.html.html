@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log Cabin Rustics - Executive Financial Dashboard 2025</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--bdr:#30363d;--txt:#e6edf3;--mut:#8b949e;--acc:#f0b429;--red:#f85149;--grn:#3fb950;--blu:#58a6ff;--orn:#fb8f44;--pur:#bc8cff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Tahoma,sans-serif;font-size:14px;line-height:1.6;min-height:100vh}
+.hdr{background:linear-gradient(135deg,#1a1006,#0d1117);border-bottom:1px solid #3d2b0a;padding:18px 30px}
+.hi{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo-wrap{display:flex;align-items:center;gap:14px}
+.logo-wrap img{height:60px;width:auto;object-fit:contain}
+.logo-text h1{font-size:17px;font-weight:600;color:#f0e6cc;letter-spacing:0.3px}
+.logo-text p{font-size:11px;color:#a0896a;margin-top:2px}
+.bc{background:rgba(248,81,73,.12);border:1px solid rgba(248,81,73,.4);color:#ff7b72;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.w{max-width:1240px;margin:0 auto;padding:24px 18px}
+.al{background:rgba(248,81,73,.07);border:1px solid rgba(248,81,73,.3);border-left:4px solid var(--red);border-radius:8px;padding:13px 16px;margin-bottom:22px;display:flex;gap:12px;align-items:flex-start}
+.al strong{color:#ff7b72;display:block;margin-bottom:2px;font-size:14px}
+.al span{color:var(--mut);font-size:12px}
+.sc{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--mut);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.sc::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:22px}
+.k{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:14px 16px;position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
+.k:hover{transform:translateY(-1px);border-color:#444c56}
+.k::after{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.k.r::after{background:var(--red)}.k.g::after{background:var(--grn)}.k.b::after{background:var(--blu)}.k.a::after{background:var(--acc)}.k.o::after{background:var(--orn)}.k.p::after{background:var(--pur)}
+.kl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:5px}
+.kv{font-size:22px;font-weight:700;letter-spacing:-1px}
+.kv.red{color:var(--red)}.kv.grn{color:var(--grn)}.kv.org{color:var(--orn)}.kv.acc{color:var(--acc)}
+.ks{font-size:11px;color:var(--mut);margin-top:3px}
+.kt{display:inline-block;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:600;margin-top:4px}
+.kt.rd{background:rgba(248,81,73,.15);color:#ff7b72}.kt.gn{background:rgba(63,185,80,.15);color:#7ee787}.kt.og{background:rgba(251,143,68,.15);color:#ffa657}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.cd{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:18px}
+.cd h3{font-size:13px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block}
+.ch{position:relative;height:240px}.ch2{position:relative;height:200px}
+table{width:100%;border-collapse:collapse}
+thead th{text-align:left;padding:8px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);border-bottom:1px solid var(--bdr)}
+tbody td{padding:9px 10px;border-bottom:1px solid rgba(48,54,61,.5);font-size:12px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.pl{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600}
+.pl.r{background:rgba(248,81,73,.15);color:#ff7b72}.pl.g{background:rgba(63,185,80,.15);color:#7ee787}
+.pl.y{background:rgba(240,180,41,.15);color:#f0b429}.pl.b{background:rgba(88,166,255,.15);color:#79c0ff}
+.mr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(48,54,61,.4)}
+.mr:last-child{border-bottom:none}
+.mr .lb{font-size:12px;color:var(--mut)}.mr .vl{font-size:13px;font-weight:600}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.in{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:14px;display:flex;gap:12px}
+.ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;font-weight:700}
+.in h4{font-size:12px;font-weight:600;margin-bottom:3px}
+.in p{font-size:11px;color:var(--mut);line-height:1.5;margin:0}
+.rca{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:14px 16px;margin-bottom:8px;display:flex;gap:12px}
+.rn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.rb h4{font-size:13px;font-weight:600;margin-bottom:3px}.rb p{font-size:12px;color:var(--mut);line-height:1.5;margin:0}.rb .im{margin-top:5px}
+.ex{background:linear-gradient(135deg,#1a1a0d,#161b22);border:1px solid #3d3a1a;border-radius:10px;padding:20px 22px;margin-bottom:22px}
+.ex h2{font-size:17px;font-weight:700;margin-bottom:2px;color:#f0e6cc}
+.ex .tl{color:#a0896a;font-size:12px;margin-bottom:14px}
+.ep{font-size:13px;line-height:1.8;color:#c9d1d9;margin-bottom:10px}.ep strong{color:var(--txt)}
+footer{background:linear-gradient(135deg,#1a1006,#0d1117);border-top:1px solid #3d2b0a;text-align:center;padding:20px;color:#a0896a;font-size:11px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:12px}
+footer img{height:32px;width:auto;opacity:0.8}
+@media(max-width:700px){.g2,.ig{grid-template-columns:1fr}.kg{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hi">
+    <div class="logo-wrap">
+      <img src="data:image/jpeg;base64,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" alt="Log Cabin Rustics Logo">
+      <div class="logo-text">
+        <h1>Executive Financial Dashboard</h1>
+        <p>Fiscal Year 2025 &nbsp;&middot;&nbsp; Accrual Basis &nbsp;&middot;&nbsp; Full Year Analysis</p>
+      </div>
+    </div>
+    <div class="bc">&#9888; CRITICAL REVIEW REQUIRED</div>
+  </div>
+</div>
+
+<div class="w">
+
+<div class="al">
+  <div style="font-size:18px;flex-shrink:0;margin-top:2px">&#128680;</div>
+  <div>
+    <strong>Business Continuity Risk &mdash; Immediate Action Required</strong>
+    <span>Cash runway &lt;1 month &nbsp;&middot;&nbsp; Negative equity -$230,981 &nbsp;&middot;&nbsp; Net loss -$106,381 &nbsp;&middot;&nbsp; Wildwood Rustics losing -$7,943/yr on every cycle</span>
+  </div>
+</div>
+
+<div class="ex">
+  <h2>&#128203; Executive Summary</h2>
+  <p class="tl">Fiscal Year January &ndash; December 2025</p>
+  <p class="ep">Log Cabin Rustics generated <strong>$227,281 in gross revenue</strong> in FY2025. Despite functional sales, the business faces a <strong>net loss of $106,381</strong>, negative equity of <strong>-$230,981</strong>, and total liabilities of <strong>$594,556</strong> (2.6&times; revenue). Root cause: a $415,243 SBA loan funding $740,000 in goodwill creates $127,053/yr in amortization &amp; interest consuming <strong>55.9% of gross revenue</strong>.</p>
+  <p class="ep">Only $11,437 in cash with a <strong>$8,865/month burn rate</strong> means under 1 month of real runway. Wildwood Rustics &mdash; the #2 vendor by revenue &mdash; is losing $7,943/yr because COGS ($38,860) exceeds revenue ($30,917) by 25.7%.</p>
+  <p class="ep"><strong>Five immediate actions could recover $57K&ndash;$87K/yr:</strong> &nbsp; Emergency SBA deferment &nbsp;&middot;&nbsp; Terminate Wildwood Rustics &nbsp;&middot;&nbsp; Raise prices 15&ndash;20% &nbsp;&middot;&nbsp; Cut $6,500 in subscriptions &nbsp;&middot;&nbsp; Consolidate credit card debt.</p>
+</div>
+
+<div class="sc">Core KPIs &mdash; FY2025</div>
+<div class="kg">
+  <div class="k a"><div class="kl">Annual Revenue</div><div class="kv acc">$227,281</div><div class="ks">MRR: $18,940</div></div>
+  <div class="k r"><div class="kl">Net Loss</div><div class="kv red">-$106,381</div><div class="ks">-46.8% net margin</div><div class="kt rd">Critical</div></div>
+  <div class="k r"><div class="kl">Monthly Burn Rate</div><div class="kv red">-$8,865</div><div class="ks">Net loss &divide; 12</div><div class="kt rd">&lt;1 Mo Runway</div></div>
+  <div class="k b"><div class="kl">Gross Margin</div><div class="kv org">25.4%</div><div class="ks">$57,770 gross profit</div><div class="kt og">Target 40&ndash;55%</div></div>
+  <div class="k g"><div class="kl">CAC</div><div class="kv grn">$36.87</div><div class="ks">$5,900 &divide; ~160 customers</div><div class="kt gn">&#10003; Efficient</div></div>
+  <div class="k b"><div class="kl">LTV</div><div class="kv">$361</div><div class="ks">Avg gross profit/customer</div><div class="kt gn">LTV/CAC: 9.8&times;</div></div>
+  <div class="k p"><div class="kl">NRR (Est.)</div><div class="kv">~97%</div><div class="ks">Returns proxy</div><div class="kt og">Returns: $2,208</div></div>
+  <div class="k r"><div class="kl">Cash Balance</div><div class="kv red">$11,437</div><div class="ks">Dec 31, 2025</div><div class="kt rd">~0.8 Mo Runway</div></div>
+  <div class="k r"><div class="kl">Total Liabilities</div><div class="kv red">$594,556</div><div class="ks">vs $363,575 total assets</div><div class="kt rd">2.6&times; Revenue</div></div>
+  <div class="k r"><div class="kl">Total Equity</div><div class="kv red">-$230,981</div><div class="ks">Technically insolvent</div><div class="kt rd">Negative</div></div>
+  <div class="k o"><div class="kl">Interest Expense</div><div class="kv org">$60,053</div><div class="ks">26.4% of all revenue</div><div class="kt rd">Unsustainable</div></div>
+  <div class="k o"><div class="kl">SBA Loan Balance</div><div class="kv org">$415,243</div><div class="ks">Maple Bank</div><div class="kt rd">183% of Revenue</div></div>
+</div>
+
+<div class="g2">
+  <div class="cd"><h3><span class="dot" style="background:var(--acc)"></span>Revenue vs COGS &mdash; Top 8 Vendors</h3><div class="ch"><canvas id="vc"></canvas></div></div>
+  <div class="cd"><h3><span class="dot" style="background:var(--blu)"></span>P&amp;L Waterfall &mdash; FY2025</h3><div class="ch"><canvas id="wc"></canvas></div></div>
+</div>
+<div class="g2">
+  <div class="cd"><h3><span class="dot" style="background:var(--orn)"></span>Operating Expense Breakdown</h3><div class="ch2"><canvas id="ec"></canvas></div></div>
+  <div class="cd"><h3><span class="dot" style="background:var(--red)"></span>Liability Structure ($594,556 Total)</h3><div class="ch2"><canvas id="lc"></canvas></div></div>
+</div>
+
+<div class="cd" style="margin-bottom:16px">
+  <h3><span class="dot" style="background:var(--acc)"></span>Vendor Performance Analysis</h3>
+  <table><thead><tr><th>Vendor</th><th>Revenue</th><th>COGS</th><th>Gross Profit</th><th>Margin</th><th>Status</th></tr></thead><tbody>
+  <tr><td><strong>Fireside Lodge Furniture</strong></td><td>$90,467</td><td>$60,670</td><td>$29,797</td><td>32.9%</td><td><span class="pl g">&#11088; Top Performer</span></td></tr>
+  <tr style="background:rgba(248,81,73,.04)"><td><strong>Wildwood Rustics</strong></td><td>$30,917</td><td>$38,860</td><td style="color:var(--red)"><strong>-$7,943</strong></td><td style="color:var(--red)"><strong>-25.7%</strong></td><td><span class="pl r">&#9888; LOSING MONEY</span></td></tr>
+  <tr><td><strong>Peak Antler</strong></td><td>$24,310</td><td>$16,343</td><td>$7,967</td><td>32.8%</td><td><span class="pl g">Strong</span></td></tr>
+  <tr><td><strong>Montana Woodworks</strong></td><td>$21,493</td><td>$13,870</td><td>$7,623</td><td><strong>35.5%</strong></td><td><span class="pl g">Best Margin</span></td></tr>
+  <tr><td><strong>Mountain Woods</strong></td><td>$10,772</td><td>~$8,079</td><td>~$2,693</td><td>~25%</td><td><span class="pl y">Monitor</span></td></tr>
+  <tr><td><strong>Wooded River</strong></td><td>$8,699</td><td>$5,621</td><td>$3,078</td><td>35.4%</td><td><span class="pl g">Good</span></td></tr>
+  <tr><td><strong>Alex Safonov</strong></td><td>$7,119</td><td>$5,700</td><td>$1,419</td><td>19.9%</td><td><span class="pl y">Low Margin</span></td></tr>
+  <tr><td><strong>Lakeland Mills</strong></td><td>$7,109</td><td>$5,891</td><td>$1,218</td><td>17.1%</td><td><span class="pl y">Low Margin</span></td></tr>
+  <tr><td><strong>Twig Factory</strong></td><td>$6,132</td><td>$5,418</td><td>$714</td><td>11.6%</td><td><span class="pl r">Very Low</span></td></tr>
+  <tr><td><strong>Blue Ridge Log Works</strong></td><td style="color:var(--red)">-$871</td><td>&mdash;</td><td style="color:var(--red)">-$871</td><td>&mdash;</td><td><span class="pl r">All Returns</span></td></tr>
+  </tbody></table>
+</div>
+
+<div class="g2">
+  <div class="cd">
+    <h3><span class="dot" style="background:var(--blu)"></span>Balance Sheet &mdash; Dec 31, 2025</h3>
+    <div class="mr"><span class="lb">Cash &amp; Banks</span><span class="vl" style="color:var(--orn)">$11,437</span></div>
+    <div class="mr"><span class="lb">Accounts Receivable</span><span class="vl">$834</span></div>
+    <div class="mr"><span class="lb">CC Processor Receivable</span><span class="vl">$10,301</span></div>
+    <div class="mr"><span class="lb">Goodwill (on books)</span><span class="vl" style="color:var(--acc)">$740,000</span></div>
+    <div class="mr"><span class="lb">Accumulated Amortization</span><span class="vl" style="color:var(--red)">-$399,955</span></div>
+    <div class="mr"><span class="lb"><strong>TOTAL ASSETS</strong></span><span class="vl"><strong>$363,575</strong></span></div>
+    <div style="height:1px;background:var(--bdr);margin:5px 0"></div>
+    <div class="mr"><span class="lb">Credit Card Debt</span><span class="vl" style="color:var(--red)">$58,804</span></div>
+    <div class="mr"><span class="lb">Line of Credit</span><span class="vl" style="color:var(--red)">$92,943</span></div>
+    <div class="mr"><span class="lb">Accounts Payable</span><span class="vl" style="color:var(--orn)">$27,432</span></div>
+    <div class="mr"><span class="lb">SBA Loan (Maple Bank)</span><span class="vl" style="color:var(--red)">$415,243</span></div>
+    <div class="mr"><span class="lb"><strong>TOTAL LIABILITIES</strong></span><span class="vl" style="color:var(--red)"><strong>$594,556</strong></span></div>
+    <div class="mr"><span class="lb"><strong>TOTAL EQUITY</strong></span><span class="vl" style="color:var(--red)"><strong>-$230,981</strong></span></div>
+  </div>
+  <div class="cd">
+    <h3><span class="dot" style="background:var(--grn)"></span>Key Ratios vs Benchmarks</h3>
+    <table><thead><tr><th>Metric</th><th>Actual</th><th>Target</th><th></th></tr></thead><tbody>
+    <tr><td>Gross Margin</td><td>25.4%</td><td>40&ndash;55%</td><td><span class="pl r">Below</span></td></tr>
+    <tr><td>Net Margin</td><td>-46.8%</td><td>&gt;5%</td><td><span class="pl r">Critical</span></td></tr>
+    <tr><td>Interest/Revenue</td><td>26.4%</td><td>&lt;5%</td><td><span class="pl r">Critical</span></td></tr>
+    <tr><td>Debt/Revenue</td><td>261.6%</td><td>&lt;50%</td><td><span class="pl r">Critical</span></td></tr>
+    <tr><td>Marketing % Rev</td><td>2.6%</td><td>8&ndash;15%</td><td><span class="pl r">Too Low</span></td></tr>
+    <tr><td>LTV/CAC</td><td>9.8&times;</td><td>&gt;3&times;</td><td><span class="pl g">Good</span></td></tr>
+    <tr><td>Current Ratio</td><td>0.13&times;</td><td>&gt;2&times;</td><td><span class="pl r">Critical</span></td></tr>
+    <tr><td>Returns Rate</td><td>~1.0%</td><td>&lt;5%</td><td><span class="pl g">Good</span></td></tr>
+    <tr><td>Merchant Fees %</td><td>4.0%</td><td>1.5&ndash;2.5%</td><td><span class="pl y">High</span></td></tr>
+    <tr><td>Subscription % Rev</td><td>7.2%</td><td>&lt;3%</td><td><span class="pl r">Too High</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<div class="sc">Root Cause Analysis</div>
+<div class="ig">
+  <div class="in"><div class="ic" style="background:rgba(248,81,73,.12);color:#f85149">1</div><div><h4 style="color:#ff7b72">Catastrophic Acquisition Debt</h4><p>$127K/yr amortization &amp; interest = 55.9% of gross revenue. No e-commerce reseller at this scale survives this debt structure.</p></div></div>
+  <div class="in"><div class="ic" style="background:rgba(248,81,73,.12);color:#f85149">2</div><div><h4 style="color:#ff7b72">Wildwood Rustics: -$7,943/yr</h4><p>COGS $38,860 exceeds revenue $30,917. Every sale destroys value. Ran undetected for the entire year.</p></div></div>
+  <div class="in"><div class="ic" style="background:rgba(251,143,68,.12);color:#fb8f44">3</div><div><h4 style="color:#ffa657">High-Interest Debt Dependency</h4><p>$151,747 in revolving debt at ~20% APR funding COGS. Adds ~$30K/yr in additional future interest.</p></div></div>
+  <div class="in"><div class="ic" style="background:rgba(251,143,68,.12);color:#fb8f44">4</div><div><h4 style="color:#ffa657">Dangerously Thin Gross Margins</h4><p>Only 25.4% when 40&ndash;55% is needed. High freight costs absorbed rather than passed to customers.</p></div></div>
+  <div class="in"><div class="ic" style="background:rgba(240,180,41,.12);color:#e6a817">5</div><div><h4 style="color:#f0b429">Under-Investment in Marketing</h4><p>2.6% of revenue vs 8&ndash;15% benchmark. LTV/CAC of 9.8&times; strongly supports more acquisition spend.</p></div></div>
+  <div class="in"><div class="ic" style="background:rgba(240,180,41,.12);color:#e6a817">6</div><div><h4 style="color:#f0b429">Subscription Bloat ($16,323/yr)</h4><p>7.2% of revenue. Duplicate QB products, unused platforms, unaudited SaaS tools burning cash.</p></div></div>
+  <div class="in"><div class="ic" style="background:rgba(88,166,255,.12);color:#58a6ff">7</div><div><h4 style="color:#79c0ff">Single-Vendor Concentration Risk</h4><p>Fireside Lodge = 39.8% of revenue. One relationship change wipes 40% of the top line instantly.</p></div></div>
+  <div class="in"><div class="ic" style="background:rgba(88,166,255,.12);color:#58a6ff">8</div><div><h4 style="color:#79c0ff">Merchant Fees (4% of Revenue)</h4><p>$9,018/yr. PayPal $5,977 alone. Shift high-ticket orders to Stripe/ACH to save $3&ndash;4K/yr.</p></div></div>
+</div>
+
+<div class="sc">Priority Action Plan</div>
+<div class="rca"><div class="rn" style="background:rgba(248,81,73,.15);color:#ff7b72">1</div><div class="rb"><h4>&#128680; IMMEDIATE: Terminate Wildwood Rustics</h4><p>COGS ($38,860) exceeds revenue ($30,917). Stop all purchase orders today. Zero downside &mdash; every lost sale saves money.</p><div class="im"><span class="pl g">Recovery: +$7,943/yr</span></div></div></div>
+<div class="rca"><div class="rn" style="background:rgba(248,81,73,.15);color:#ff7b72">2</div><div class="rb"><h4>&#128680; IMMEDIATE: Emergency SBA Loan Deferment</h4><p>Contact Maple Bank &amp; SBA this week. Seek hardship deferment or interest-only period. 6&ndash;12 months frees $36K&ndash;$72K in critical cash.</p><div class="im"><span class="pl g">Cash Relief: $35K&ndash;$72K/yr</span></div></div></div>
+<div class="rca"><div class="rn" style="background:rgba(251,143,68,.15);color:#ffa657">3</div><div class="rb"><h4>&#9889; Raise Prices 15&ndash;20% on Top Vendors</h4><p>Test on Fireside Lodge, Peak Antler &amp; Montana Woodworks. Even a 10% volume drop generates more gross profit. Target 40% minimum gross margin.</p><div class="im"><span class="pl g">Gross Profit: +$25K&ndash;$40K/yr</span></div></div></div>
+<div class="rca"><div class="rn" style="background:rgba(251,143,68,.15);color:#ffa657">4</div><div class="rb"><h4>&#9889; Cut Subscriptions 40% (~$6,500 savings)</h4><p>Cancel eCommerce Fuel ($597), consolidate QB plans ($3,880&rarr;$1,200), renegotiate web hosting ($1,510), evaluate SPS Commerce ($1,592).</p><div class="im"><span class="pl g">Savings: +$6K&ndash;$7K/yr</span></div></div></div>
+<div class="rca"><div class="rn" style="background:rgba(240,180,41,.15);color:#f0b429">5</div><div class="rb"><h4>&#128200; Focus 100% on Top 3 Vendors</h4><p>Fireside Lodge (32.9%), Peak Antler (32.8%), Montana Woodworks (35.5%) generate all meaningful profit. Suspend all vendors below 20% gross margin.</p><div class="im"><span class="pl b">Margin Target: 25.4% &rarr; 38&ndash;40%</span></div></div></div>
+<div class="rca"><div class="rn" style="background:rgba(240,180,41,.15);color:#f0b429">6</div><div class="rb"><h4>&#128226; 3&ndash;5&times; Google Ads Investment</h4><p>Scale from $2,700 to $10K&ndash;$15K/yr. LTV/CAC of 9.8&times; strongly supports aggressive Google Shopping spend with strict ROAS tracking.</p><div class="im"><span class="pl b">Revenue Potential: +$50K&ndash;$80K/yr</span></div></div></div>
+<div class="rca"><div class="rn" style="background:rgba(63,185,80,.15);color:#7ee787">7</div><div class="rb"><h4>&#128179; Consolidate Credit Card Debt ($58,804)</h4><p>Capital One ($49,316) + Discover ($9,488) at ~20% APR = $11,760/yr in hidden interest. Apply every surplus month directly to CC principal.</p><div class="im"><span class="pl g">Savings: +$8K&ndash;$12K/yr</span></div></div></div>
+<div class="rca"><div class="rn" style="background:rgba(63,185,80,.15);color:#7ee787">8</div><div class="rb"><h4>&#128202; Monthly Vendor P&amp;L Reviews</h4><p>Wildwood Rustics lost money all year undetected. Flag any vendor below 20% margin each month. Review this dashboard every month with your bookkeeper.</p><div class="im"><span class="pl b">Prevents future losses</span></div></div></div>
+
+<div class="sc" style="margin-top:20px">Metric Calculation Methodology</div>
+<div class="cd" style="margin-bottom:10px">
+  <h3><span class="dot" style="background:var(--grn)"></span>How Key Metrics Were Calculated</h3>
+  <table><thead><tr><th>Metric</th><th>Formula</th><th>Value</th><th>Notes</th></tr></thead><tbody>
+  <tr><td><strong>ARR</strong></td><td>Total FY2025 Revenue</td><td style="color:var(--acc)">$227,281</td><td>Full 12-month actuals from P&amp;L</td></tr>
+  <tr><td><strong>MRR</strong></td><td>ARR &divide; 12</td><td>$18,940</td><td>Average monthly</td></tr>
+  <tr><td><strong>Burn Rate</strong></td><td>Net Loss &divide; 12</td><td style="color:var(--red)">-$8,865/mo</td><td>Includes $5,583/mo amortization</td></tr>
+  <tr><td><strong>CAC</strong></td><td>Marketing Spend &divide; New Customers</td><td style="color:var(--grn)">$36.87</td><td>$5,900 &divide; ~160 unique buyers from General Ledger</td></tr>
+  <tr><td><strong>LTV</strong></td><td>Avg Revenue &times; Gross Margin</td><td>$361</td><td>$1,421 avg order &times; 25.4%; single-purchase model assumed</td></tr>
+  <tr><td><strong>LTV/CAC</strong></td><td>LTV &divide; CAC</td><td style="color:var(--grn)">9.8&times;</td><td>Strong &mdash; supports 3&ndash;5&times; more marketing spend</td></tr>
+  <tr><td><strong>NRR</strong></td><td>1 - (Returns &divide; Revenue)</td><td>~97%</td><td>$2,208 returns &divide; $227,281; proxy only (no prior-year cohort)</td></tr>
+  <tr><td><strong>Gross Margin</strong></td><td>Gross Profit &divide; Revenue</td><td style="color:var(--orn)">25.42%</td><td>$57,770 &divide; $227,281</td></tr>
+  <tr><td><strong>Current Ratio</strong></td><td>Current Assets &divide; Current Liabilities</td><td style="color:var(--red)">0.13&times;</td><td>$22,572 &divide; $179,313 &mdash; critically illiquid</td></tr>
+  </tbody></table>
+</div>
+
+</div>
+
+<footer>
+  <img src="data:image/jpeg;base64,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" alt="Log Cabin Rustics">
+  <span>Log Cabin Rustics / Real Antler Chandeliers &nbsp;&middot;&nbsp; Executive Financial Dashboard FY2025 &nbsp;&middot;&nbsp; April 2026 &nbsp;&middot;&nbsp; Analysis by Claude AI &nbsp;&middot;&nbsp; Based on QuickBooks P&amp;L, Balance Sheet &amp; General Ledger</span>
+</footer>
+
+<script>
+Chart.defaults.color='#8b949e';
+Chart.defaults.borderColor='#30363d';
+
+new Chart(document.getElementById('vc'),{type:'bar',data:{labels:['Fireside Lodge','Wildwood','Peak Antler','Montana','Mtn Woods','Wooded River','A.Safonov','Lakeland'],datasets:[{label:'Revenue',data:[90467,30917,24310,21493,10772,8699,7119,7109],backgroundColor:['#3fb950','#f85149','#58a6ff','#58a6ff','#f0b429','#58a6ff','#fb8f44','#fb8f44'],borderRadius:5,borderSkipped:false},{label:'COGS',data:[60670,38860,16343,13870,0,5621,5700,5891],backgroundColor:['rgba(63,185,80,.22)','rgba(248,81,73,.38)','rgba(88,166,255,.22)','rgba(88,166,255,.22)','rgba(240,180,41,.18)','rgba(88,166,255,.22)','rgba(251,143,68,.22)','rgba(251,143,68,.22)'],borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,padding:10,color:'#8b949e'}}},scales:{x:{grid:{display:false},ticks:{maxRotation:30,font:{size:10}}},y:{ticks:{callback:function(v){return'$'+(v/1000).toFixed(0)+'K'}}}}}});
+
+new Chart(document.getElementById('wc'),{type:'bar',data:{labels:['Revenue','COGS','Gross Profit','Op Expenses','Op Income','Other Inc','Amort/Tax','Net Income'],datasets:[{data:[227281,-169512,57770,-99300,-41531,2235,-67085,-106381],backgroundColor:['#3fb950','#f85149','#58a6ff','#f85149','#f85149','#3fb950','#f85149','#c62f2f'],borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{maxRotation:30,font:{size:10}}},y:{ticks:{callback:function(v){return(v<0?'-':'')+'$'+Math.abs(v/1000).toFixed(0)+'K'}}}}}});
+
+new Chart(document.getElementById('ec'),{type:'doughnut',data:{labels:['Interest $60K','Merchant Fees','Dues/Subs','Advertising','Office/SW','Store Subs','Legal','Utilities','Web Hosting','Other'],datasets:[{data:[60053,9018,7226,5900,3880,3343,3048,2227,1510,3095],backgroundColor:['#f85149','#fb8f44','#f0b429','#58a6ff','#3fb950','#0ea5e9','#bc8cff','#64748b','#84cc16','#6b7280'],borderWidth:2,borderColor:'#161b22',hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'right',labels:{boxWidth:9,padding:6,color:'#8b949e',font:{size:10}}}}}});
+
+new Chart(document.getElementById('lc'),{type:'doughnut',data:{labels:['SBA Loan $415K','Line of Credit','Credit Cards','Accts Payable'],datasets:[{data:[415243,92943,58804,27432],backgroundColor:['#c62f2f','#f85149','#fb8f44','#f0b429'],borderWidth:2,borderColor:'#161b22',hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'right',labels:{boxWidth:9,padding:6,color:'#8b949e',font:{size:10}}}}}});
+</script>
+</body>
+</html>
